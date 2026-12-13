@@ -9,11 +9,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_dotenv: ^5.0.2
   # Firebase
   firebase_core: ^3.1.0
   firebase_auth: ^5.1.0
   cloud_firestore: ^5.1.0
-  google_sign_in: ^6.2.1
   # AI
   http: ^1.2.0
   # Map
@@ -39,6 +39,8 @@ dependencies:
   # Blockchain (Phase 2) - read-only on-chain halal certificate registry
   web3dart: ^2.7.3
 
+  material_ui: any
+  firebase_analytics: ^11.6.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -54,3 +56,4 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icon/
+    - .env

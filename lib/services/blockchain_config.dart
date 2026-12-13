@@ -1,3 +1,5 @@
+import 'config/app_config.dart';
+
 /// Blockchain configuration for the on-chain halal certificate registry.
 ///
 /// Phase 2: Read-only on-chain verification. The Flutter app only reads from
@@ -5,14 +7,16 @@
 /// by authorized certifiers through a backend relay (e.g., Cloud Function),
 /// never from the mobile app.
 ///
-/// Set [enabled] to false to fall back to Phase 1 offline analysis only.
+/// All runtime values (RPC URL, feature flag) are loaded from `.env` via
+/// [AppConfig] so no keys live in source control.
 class BlockchainConfig {
   /// Whether blockchain verification is enabled (feature flag).
-  static const bool enabled = true;
+  static bool get enabled => AppConfig.blockchainEnabled;
 
   /// Polygon Amoy testnet RPC endpoint.
-  /// Replace with your own Infura/Alchemy/QuickNode endpoint for production.
-  static const String rpcUrl = 'https://polygon-amoy.g.alchemy.com/v2/demo';
+  /// Set BLOCKCHAIN_RPC_URL in `.env` with your own Infura/Alchemy/QuickNode
+  /// endpoint for production.
+  static String get rpcUrl => AppConfig.blockchainRpcUrl;
 
   /// Deployed HalalRegistry contract address (checksummed).
   /// Set after contract deployment; empty means "not yet deployed".

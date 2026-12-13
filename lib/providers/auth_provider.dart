@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/halal_location.dart';
 
@@ -9,7 +8,6 @@ const String _adminEmail = 'habibunnajalkaytin@gmail.com';
 class AppAuthProvider extends ChangeNotifier {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _db = FirebaseFirestore.instance;
-  final GoogleSignIn _googleSignIn = GoogleSignIn();
 
   User? user;
   AppUser? profile;
@@ -40,18 +38,6 @@ class AppAuthProvider extends ChangeNotifier {
   bool get isAdmin => profile?.role == 'admin' || user?.email == _adminEmail;
 
   bool get isGuest => _isLocalGuest || (user != null && user!.isAnonymous);
-
-  Future<void> login() async {
-    _isLocalGuest = false;
-    final googleUser = await _googleSignIn.signIn();
-    if (googleUser == null) return;
-    final googleAuth = await googleUser.authentication;
-    final credential = GoogleAuthProvider.credential(
-      accessToken: googleAuth.accessToken,
-      idToken: googleAuth.idToken,
-    );
-    await _auth.signInWithCredential(credential);
-  }
 
   Future<void> loginWithEmail(String email, String password) async {
     _isLocalGuest = false;
@@ -85,9 +71,6 @@ class AppAuthProvider extends ChangeNotifier {
     _isLocalGuest = false;
     user = null;
     profile = null;
-    try {
-      await _googleSignIn.signOut();
-    } catch (_) {}
     try {
       await _auth.signOut();
     } catch (_) {}

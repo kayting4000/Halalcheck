@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
+import '../services/auth_error_message.dart';
 import '../widgets/glass_container.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -32,12 +33,16 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       final auth = context.read<AppAuthProvider>();
       if (_isSignUp) {
-        await auth.signUpWithEmail(_emailController.text.trim(), _passwordController.text);
+        await auth.signUpWithEmail(
+            _emailController.text.trim(), _passwordController.text);
       } else {
-        await auth.loginWithEmail(_emailController.text.trim(), _passwordController.text);
+        await auth.loginWithEmail(
+            _emailController.text.trim(), _passwordController.text);
       }
-    } catch (e) {
-      setState(() => _error = e.toString().replaceAll('Exception: ', ''));
+    } catch (error) {
+      if (mounted) {
+        setState(() => _error = authErrorMessage(error));
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -105,7 +110,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF8E0A57).withValues(alpha: 0.5),
+                            color:
+                                const Color(0xFF8E0A57).withValues(alpha: 0.5),
                             blurRadius: 30,
                             spreadRadius: 5,
                           ),
@@ -157,7 +163,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            _isSignUp ? 'Sign up to get started' : 'Sign in to continue',
+                            _isSignUp
+                                ? 'Sign up to get started'
+                                : 'Sign in to continue',
                             style: TextStyle(
                               fontSize: 13,
                               color: Colors.white.withValues(alpha: 0.5),
@@ -168,23 +176,29 @@ class _LoginScreenState extends State<LoginScreen> {
                           // Email Field
                           TextField(
                             controller: _emailController,
-                            style: const TextStyle(color: Colors.white, fontFamily: 'CenturyGothic'),
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'CenturyGothic'),
                             decoration: InputDecoration(
                               hintText: 'Email',
-                              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                              hintStyle: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.4)),
                               filled: true,
                               fillColor: Colors.white.withValues(alpha: 0.05),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
+                                borderSide: BorderSide(
+                                    color: Colors.white.withValues(alpha: 0.1)),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
+                                borderSide: BorderSide(
+                                    color: Colors.white.withValues(alpha: 0.1)),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(color: Color(0xFF8E0A57), width: 2),
+                                borderSide: const BorderSide(
+                                    color: Color(0xFF8E0A57), width: 2),
                               ),
                             ),
                           ),
@@ -193,23 +207,29 @@ class _LoginScreenState extends State<LoginScreen> {
                           TextField(
                             controller: _passwordController,
                             obscureText: true,
-                            style: const TextStyle(color: Colors.white, fontFamily: 'CenturyGothic'),
+                            style: const TextStyle(
+                                color: Colors.white,
+                                fontFamily: 'CenturyGothic'),
                             decoration: InputDecoration(
                               hintText: 'Password',
-                              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
+                              hintStyle: TextStyle(
+                                  color: Colors.white.withValues(alpha: 0.4)),
                               filled: true,
                               fillColor: Colors.white.withValues(alpha: 0.05),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
+                                borderSide: BorderSide(
+                                    color: Colors.white.withValues(alpha: 0.1)),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.1)),
+                                borderSide: BorderSide(
+                                    color: Colors.white.withValues(alpha: 0.1)),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
-                                borderSide: const BorderSide(color: Color(0xFF8E0A57), width: 2),
+                                borderSide: const BorderSide(
+                                    color: Color(0xFF8E0A57), width: 2),
                               ),
                             ),
                           ),
@@ -217,7 +237,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             const SizedBox(height: 12),
                             Text(
                               _error!,
-                              style: const TextStyle(color: Colors.redAccent, fontSize: 12),
+                              style: const TextStyle(
+                                  color: Colors.redAccent, fontSize: 12),
                               textAlign: TextAlign.center,
                             ),
                           ],
@@ -232,12 +253,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(16),
                                 ),
-                                shadowColor: const Color(0xFF8E0A57).withValues(alpha: 0.6),
+                                shadowColor: const Color(0xFF8E0A57)
+                                    .withValues(alpha: 0.6),
                                 elevation: 12,
                               ),
                               onPressed: _loading ? null : _submit,
                               child: _loading
-                                  ? const CircularProgressIndicator(color: Colors.white)
+                                  ? const CircularProgressIndicator(
+                                      color: Colors.white)
                                   : Text(
                                       _isSignUp ? 'SIGN UP' : 'SIGN IN',
                                       style: const TextStyle(
@@ -253,78 +276,17 @@ class _LoginScreenState extends State<LoginScreen> {
                           const SizedBox(height: 16),
                           // Toggle Sign Up/Sign In
                           TextButton(
-                            onPressed: () => setState(() => _isSignUp = !_isSignUp),
+                            onPressed: () =>
+                                setState(() => _isSignUp = !_isSignUp),
                             child: Text(
-                              _isSignUp ? 'Already have an account? Sign In' : 'Don\'t have an account? Sign Up',
+                              _isSignUp
+                                  ? 'Already have an account? Sign In'
+                                  : 'Don\'t have an account? Sign Up',
                               style: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.6),
                                 fontFamily: 'CenturyGothic',
                               ),
                             ),
-                          ),
-                          const SizedBox(height: 16),
-                          // Divider
-                          Row(
-                            children: [
-                              Expanded(child: Divider(color: Colors.white.withValues(alpha: 0.2))),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 16),
-                                child: Text(
-                                  'OR',
-                                  style: TextStyle(color: Colors.white.withValues(alpha: 0.4)),
-                                ),
-                              ),
-                              Expanded(child: Divider(color: Colors.white.withValues(alpha: 0.2))),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-                          // Google Sign In Button
-                          Consumer<AppAuthProvider>(
-                            builder: (context, auth, _) {
-                              return SizedBox(
-                                width: double.infinity,
-                                height: 56,
-                                child: OutlinedButton(
-                                  style: OutlinedButton.styleFrom(
-                                    side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(16),
-                                    ),
-                                  ),
-                                  onPressed: () async {
-                                    await auth.login();
-                                  },
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        padding: const EdgeInsets.all(8),
-                                        decoration: const BoxDecoration(
-                                          color: Colors.white,
-                                          shape: BoxShape.circle,
-                                        ),
-                                        child: Image.network(
-                                          'https://www.google.com/favicon.ico',
-                                          width: 20,
-                                          height: 20,
-                                        ),
-                                      ),
-                                      const SizedBox(width: 16),
-                                      const Text(
-                                        'SIGN IN WITH GOOGLE',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w900,
-                                          letterSpacing: 1.5,
-                                          fontSize: 14,
-                                          fontFamily: 'Philosopher',
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
                           ),
                         ],
                       ),

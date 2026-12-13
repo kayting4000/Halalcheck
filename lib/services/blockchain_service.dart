@@ -42,6 +42,7 @@ class BlockchainService {
   /// Safe to call multiple times; subsequent calls are no-ops.
   static Future<void> init() async {
     if (!BlockchainConfig.enabled) return;
+    if (BlockchainConfig.contractAddress.trim().isEmpty) return;
     if (_client != null) return;
 
     try {
@@ -85,6 +86,14 @@ class BlockchainService {
       );
     }
 
+    if (BlockchainConfig.contractAddress.trim().isEmpty) {
+      return BlockchainVerificationResult(
+        isValid: false,
+        blockchainEnabled: true,
+        error: 'Blockchain contract is not deployed',
+      );
+    }
+
     if (_client == null || _verifyFn == null || _contract == null) {
       await init();
     }
@@ -114,12 +123,11 @@ class BlockchainService {
       final certificateHash =
           certHashBytes.isNotEmpty ? '0x${bytesToHex(certHashBytes)}' : null;
       final certifier = certifierAddr.hex;
-      final expiresAt =
-          expiresAtBigInt > BigInt.zero
-              ? DateTime.fromMillisecondsSinceEpoch(
-                  expiresAtBigInt.toInt() * 1000,
-                )
-              : null;
+      final expiresAt = expiresAtBigInt > BigInt.zero
+          ? DateTime.fromMillisecondsSinceEpoch(
+              expiresAtBigInt.toInt() * 1000,
+            )
+          : null;
 
       return BlockchainVerificationResult(
         isValid: isValid,

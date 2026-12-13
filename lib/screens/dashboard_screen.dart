@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/app_theme.dart';
 import 'about_screen.dart';
 import 'guidelines_screen.dart';
 import 'admin_screen.dart';
+import 'signin_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   final ValueChanged<int>? onTabChange;
@@ -24,9 +25,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
       _tapCount++;
       if (_tapCount >= 5) {
         if (auth.user == null) {
-          await auth.login();
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const SignInScreen()),
+          );
         } else if (auth.isAdmin) {
-          Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminScreen()));
+          Navigator.push(
+              context, MaterialPageRoute(builder: (_) => const AdminScreen()));
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Admin access required')),
@@ -60,9 +65,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     decoration: BoxDecoration(
                       color: AppColors.magenta.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.magenta.withValues(alpha: 0.3)),
+                      border: Border.all(
+                          color: AppColors.magenta.withValues(alpha: 0.3)),
                     ),
-                    child: const Icon(Icons.menu_rounded, color: AppColors.magentaLight, size: 20),
+                    child: const Icon(Icons.menu_rounded,
+                        color: AppColors.magentaLight, size: 20),
                   ),
                 ),
               ),
@@ -75,9 +82,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   decoration: BoxDecoration(
                     color: AppColors.magenta.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppColors.magenta.withValues(alpha: 0.3)),
+                    border: Border.all(
+                        color: AppColors.magenta.withValues(alpha: 0.3)),
                   ),
-                  child: const Icon(Icons.shield_rounded, color: AppColors.magentaLight, size: 20),
+                  child: const Icon(Icons.shield_rounded,
+                      color: AppColors.magentaLight, size: 20),
                 ),
               ),
               const SizedBox(width: 12),
@@ -86,7 +95,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 children: [
                   RichText(
                     text: const TextSpan(
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Colors.white),
+                      style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white),
                       children: [
                         TextSpan(text: 'halal'),
                         TextSpan(
@@ -102,31 +114,46 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   const Text(
                     'PRECISION ANALYSIS',
-                    style: TextStyle(fontSize: 8, color: Colors.white30, letterSpacing: 3, fontWeight: FontWeight.w700),
+                    style: TextStyle(
+                        fontSize: 8,
+                        color: Colors.white30,
+                        letterSpacing: 3,
+                        fontWeight: FontWeight.w700),
                   ),
                 ],
               ),
               const Spacer(),
               if (auth.user == null && !auth.isGuest)
                 GestureDetector(
-                  onTap: auth.login,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const SignInScreen()),
+                  ),
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     decoration: AppTheme.glassDecoration(radius: 12),
-                    child: const Icon(Icons.login_rounded, color: Colors.white60, size: 20),
+                    child: const Icon(Icons.login_rounded,
+                        color: Colors.white60, size: 20),
                   ),
                 )
               else
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: AppTheme.glassDecoration(radius: 12),
                   child: Row(
                     children: [
-                      const Icon(Icons.person_rounded, color: AppColors.magentaLight, size: 14),
+                      const Icon(Icons.person_rounded,
+                          color: AppColors.magentaLight, size: 14),
                       const SizedBox(width: 6),
                       Text(
-                        auth.isGuest ? 'Guest' : (auth.user?.email?.split('@')[0] ?? ''),
-                        style: const TextStyle(fontSize: 10, color: Colors.white54, fontWeight: FontWeight.w700),
+                        auth.isGuest
+                            ? 'Guest'
+                            : (auth.user?.email?.split('@')[0] ?? ''),
+                        style: const TextStyle(
+                            fontSize: 10,
+                            color: Colors.white54,
+                            fontWeight: FontWeight.w700),
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
@@ -163,15 +190,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
           // Divider
           Row(
             children: [
-              Expanded(child: Divider(color: Colors.white.withValues(alpha: 0.05))),
+              Expanded(
+                  child: Divider(color: Colors.white.withValues(alpha: 0.05))),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 8),
                 child: Text(
                   'STANDARDS & SUPPORT',
-                  style: TextStyle(fontSize: 8, color: Colors.white30, letterSpacing: 3, fontWeight: FontWeight.w900),
+                  style: TextStyle(
+                      fontSize: 8,
+                      color: Colors.white30,
+                      letterSpacing: 3,
+                      fontWeight: FontWeight.w900),
                 ),
               ),
-              Expanded(child: Divider(color: Colors.white.withValues(alpha: 0.05))),
+              Expanded(
+                  child: Divider(color: Colors.white.withValues(alpha: 0.05))),
             ],
           ),
           const SizedBox(height: 16),
@@ -184,7 +217,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   icon: Icons.menu_book_rounded,
                   title: 'Guidelines',
                   subtitle: 'Food Standards',
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const GuidelinesScreen())),
+                  onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (_) => const GuidelinesScreen())),
                 ),
               ),
               const SizedBox(width: 16),
@@ -193,7 +229,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   icon: Icons.info_rounded,
                   title: 'Research',
                   subtitle: 'Verified Data',
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AboutScreen())),
+                  onTap: () => Navigator.push(context,
+                      MaterialPageRoute(builder: (_) => const AboutScreen())),
                 ),
               ),
             ],
@@ -208,7 +245,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Expanded(
                 child: Text(
                   'Powered by Global Halal Research Standards',
-                  style: TextStyle(fontSize: 8, color: Colors.white24, fontWeight: FontWeight.w700, letterSpacing: 1),
+                  style: TextStyle(
+                      fontSize: 8,
+                      color: Colors.white24,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1),
                 ),
               ),
             ],
@@ -217,7 +258,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
     );
   }
-
 }
 
 class _ActionCard extends StatelessWidget {
@@ -248,7 +288,11 @@ class _ActionCard extends StatelessWidget {
                 color: AppColors.glass,
                 borderRadius: BorderRadius.circular(32),
                 border: Border.all(color: Colors.white12),
-                boxShadow: [BoxShadow(color: AppColors.magenta.withValues(alpha: 0.2), blurRadius: 20)],
+                boxShadow: [
+                  BoxShadow(
+                      color: AppColors.magenta.withValues(alpha: 0.2),
+                      blurRadius: 20)
+                ],
               )
             : AppTheme.glassDecoration(radius: 32),
         child: Row(
@@ -256,7 +300,8 @@ class _ActionCard extends StatelessWidget {
             Container(
               width: 64,
               height: 64,
-              decoration: BoxDecoration(color: iconBg, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: iconBg, borderRadius: BorderRadius.circular(16)),
               child: Icon(icon, color: Colors.white, size: 32),
             ),
             const SizedBox(width: 16),
@@ -265,13 +310,23 @@ class _ActionCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(tag,
-                      style: const TextStyle(fontSize: 9, color: AppColors.magentaLight, fontWeight: FontWeight.w700, letterSpacing: 2)),
+                      style: const TextStyle(
+                          fontSize: 9,
+                          color: AppColors.magentaLight,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 2)),
                   const SizedBox(height: 4),
                   Text(title,
-                      style: const TextStyle(fontSize: 18, color: Colors.white, fontWeight: FontWeight.w900)),
+                      style: const TextStyle(
+                          fontSize: 18,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w900)),
                   const SizedBox(height: 2),
                   Text(subtitle,
-                      style: const TextStyle(fontSize: 10, color: Colors.white38, fontWeight: FontWeight.w500)),
+                      style: const TextStyle(
+                          fontSize: 10,
+                          color: Colors.white38,
+                          fontWeight: FontWeight.w500)),
                 ],
               ),
             ),
@@ -279,7 +334,8 @@ class _ActionCard extends StatelessWidget {
               width: 36,
               height: 36,
               decoration: AppTheme.glassDecoration(radius: 18),
-              child: const Icon(Icons.arrow_forward_rounded, color: Colors.white30, size: 18),
+              child: const Icon(Icons.arrow_forward_rounded,
+                  color: Colors.white30, size: 18),
             ),
           ],
         ),
@@ -293,7 +349,11 @@ class _GridCard extends StatelessWidget {
   final String title, subtitle;
   final VoidCallback onTap;
 
-  const _GridCard({required this.icon, required this.title, required this.subtitle, required this.onTap});
+  const _GridCard(
+      {required this.icon,
+      required this.title,
+      required this.subtitle,
+      required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -316,10 +376,17 @@ class _GridCard extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(title,
-                style: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.w900, letterSpacing: 1)),
+                style: const TextStyle(
+                    fontSize: 11,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: 1)),
             const SizedBox(height: 4),
             Text(subtitle,
-                style: const TextStyle(fontSize: 9, color: Colors.white38, fontWeight: FontWeight.w500)),
+                style: const TextStyle(
+                    fontSize: 9,
+                    color: Colors.white38,
+                    fontWeight: FontWeight.w500)),
           ],
         ),
       ),
